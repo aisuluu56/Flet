@@ -32,7 +32,6 @@ def main(page: ft.Page):
             cards.controls.append(
                 ft.Row([
                     ft.Text(f"{game['name']} (Рейтинг: {game['rating']})"),
-                    # Здесь исправлено на ft.Button
                     ft.Button("Выбрать", on_click=lambda e, id=game['id']: select_game(id))
                 ])
             )

@@ -10,9 +10,35 @@ def main(page: ft.Page):
     page.title = "Мой город"
     content = ft.Column(controls=[ft.Text("События", size=24)])
 
+    screen_events = ft.Column([
+        ft.Text("События", size=24, weight=ft.FontWeight.BOLD),
+        ft.Text("Концерт в парке"),
+        ft.Text("Выставка в музее"),
+    ])
+
+    screen_places = ft.Column([
+        ft.Text("Места", size=24, weight=ft.FontWeight.BOLD),
+        ft.Text("Центральный парк"),
+        ft.Text("Городская библиотека"),
+    ])
+
+    name_input = ft.TextField(label="Ваше имя")
+    save_button = ft.Button("Сохранить")
+    screen_profile = ft.Column([
+        ft.Text("Профиль", size=24, weight=ft.FontWeight.BOLD), name_input, save_button
+    ])
+
     def show_screen(e):
         # TODO: отображайте разные элементы в зависимости от selected_index.
-        pass
+        index = e.control.selected_index
+        if index == 0:
+            content.controls = [screen_events]
+        elif index ==1:
+            content.controls =[screen_places]
+        elif index ==2:
+            content.controls = [screen_profile]
+
+        page.update()
 
     page.navigation_bar = ft.NavigationBar(destinations=[
         ft.NavigationBarDestination(icon=ft.Icons.EVENT, label="События"),
